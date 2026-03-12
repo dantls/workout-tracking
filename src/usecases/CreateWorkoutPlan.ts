@@ -1,6 +1,5 @@
-import { NotFoundError } from "../errors/index.js";
 import { WeekDay } from "../generated/prisma/enums.js";
-import { prisma } from "../lib/db.js";
+import { WorkoutPlanRepository } from "../repositories/WorkoutPlanRepository.js";
 
 interface InputDto {
   userId: string;
@@ -21,55 +20,22 @@ interface InputDto {
 }
 
 export class CreateWorkoutPlan {
+  constructor(private readonly workoutPlanRepository: WorkoutPlanRepository) {}
+
   async execute(dto: InputDto) {
-    return prisma.$transaction(async (tx) => {
-      const existingWorkoutPlan = await tx.workoutPlan.findFirst({
-        where: {
-          userId: dto.userId,
-          isActive: true,
-        },
-      });
+    const existingWorkoutPlan =
+      await this.workoutPlanRepository.findActiveByUserId(dto.userId);
 
-      if (existingWorkoutPlan) {
-        await tx.workoutPlan.update({
-          where: { id: existingWorkoutPlan.id },
-          data: { isActive: false },
-        });
-      }
+    if (existingWorkoutPlan) {
+      await this.workoutPlanRepository.deactivate(existingWorkoutPlan.id);
+    }
 
-      const result = await tx.workoutPlan.create({
-        data: {
-          name: dto.name,
-          userId: dto.userId,
-          isActive: true,
-          workoutDays: {
-            create: dto.workoutDays.map((workoutDay) => ({
-              name: workoutDay.name,
-              weekDay: workoutDay.weekDay,
-              isRestDay: workoutDay.isRestDay,
-              estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
-              exercises: {
-                create: workoutDay.exercises.map((exercise) => ({
-                  name: exercise.name,
-                  order: exercise.order,
-                  sets: exercise.sets,
-                  reps: exercise.reps,
-                  restTimeInSeconds: exercise.restTimeInSeconds,
-                })),
-              },
-            })),
-          },
-        },
-        include: {
-          workoutDays: {
-            include: {
-              exercises: true,
-            },
-          },
-        },
-      });
-
-      return result;
+    const result = await this.workoutPlanRepository.createWithDaysAndExercises({
+      name: dto.name,
+      userId: dto.userId,
+      workoutDays: dto.workoutDays,
     });
+
+    return result;
   }
 }
