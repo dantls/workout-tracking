@@ -13,6 +13,7 @@ import {
 } from "fastify-type-provider-zod";
 
 import { authRoutes } from "./routes/authRoutes.js";
+import { homeRoutes } from "./routes/homeRoutes.js";
 import { workoutPlanRoutes } from "./routes/workoutPlanRoutes.js";
 
 const app = Fastify({
@@ -86,6 +87,7 @@ app.get("/swagger.json", { schema: { hide: true } }, async () => app.swagger());
 
 await app.register(authRoutes);
 await app.register(workoutPlanRoutes);
+await app.register(homeRoutes);
 
 const port = Number(process.env.PORT) || 3000;
 const host = process.env.HOST ?? "0.0.0.0";

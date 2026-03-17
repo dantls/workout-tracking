@@ -3,35 +3,35 @@ paths:
   - "**/*.ts"
 ---
 
-# Regras TypeScript
+# TypeScript Rules
 
-## Princípios Básicos
+## Core Principles
 
-- **SEMPRE** use TypeScript para escrever código. Não use JavaScript em **hipótese alguma**.
-- **NUNCA** use `any`.
-- **SEMPRE** prefira named exports ao invés de default exports, a menos quando estritamente necessário.
+- **ALWAYS** write TypeScript. Never use JavaScript under any circumstance.
+- **NEVER** use `any`.
+- **ALWAYS** prefer named exports over default exports, unless strictly necessary.
 
-## Funções
+## Functions
 
-- **SEMPRE** use arrow functions ao invés de funções convencionais, a menos quando estritamente necessário.
-- **SEMPRE** nomeie funções como verbos.
-- **SEMPRE** prefira early returns ao invés de ifs muito aninhados.
-- Priorize usar higher-order functions ao invés de loops (map, filter, reduce etc.).
-- Ao receber mais de 2 parâmetros, **SEMPRE** receba um objeto.
+- **ALWAYS** use arrow functions instead of conventional functions, unless strictly necessary.
+- **ALWAYS** name functions as verbs.
+- **ALWAYS** prefer early returns over deeply nested ifs.
+- Prioritize higher-order functions over loops (map, filter, reduce, etc.).
+- When receiving more than 2 parameters, **ALWAYS** receive an object.
 
-## Nomenclatura
+## Naming
 
-- **SEMPRE** prefira `interface` ao invés de `type`, a menos quando estritamente necessário.
-- **SEMPRE** use kebab-case para nomear arquivos (e.g ./lib/auth-client.ts) com exeção de use cases (use PascalCase).
-- **SEMPRE** use PascalCase para nomear classes.
-- **SEMPRE** use camelCase para nomear variáveis, funções e métodos.
+- **ALWAYS** prefer `interface` over `type`, unless strictly necessary.
+- **ALWAYS** use kebab-case for file names (e.g. `./lib/auth-client.ts`), except for use cases (use PascalCase).
+- **ALWAYS** use PascalCase for class names.
+- **ALWAYS** use camelCase for variables, functions, and methods.
 
-## Datas
+## Dates
 
-- SEMPRE use a biblioteca "dayjs" para manipular e formatar datas.
+- Use native `Date` and built-in `Intl` / ISO string methods for date manipulation and formatting.
 
 ## Zod
 
-- **SEMPRE** use Zod v4.
-- Busque sempre validar os dados com o Zod da melhor maneira possível. Exemplo: use z.url(), z.date() etc.
-- **SEMPRE** use os validadores de data ISO do Zod ao invés de regex manuais: `z.iso.date()` para datas (YYYY-MM-DD), `z.iso.datetime()` para timestamps ISO, `z.iso.time()` para horários e `z.iso.duration()` para durações.
+- **ALWAYS** use Zod v4.
+- Always validate data with Zod in the best way possible. Example: use `z.url()`, `z.date()`, etc.
+- **ALWAYS** use Zod ISO date validators instead of manual regex: `z.iso.date()` for dates (YYYY-MM-DD), `z.iso.datetime()` for ISO timestamps, `z.iso.time()` for times, and `z.iso.duration()` for durations.

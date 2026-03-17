@@ -80,6 +80,9 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
   });
 };
 
+Database
+ALWAYS use `@db.Timestamptz()` for all `DateTime` fields in Prisma schemas. This ensures timezone-aware storage in PostgreSQL and consistent date handling across the application.
+
 Use Cases
 All business logic must be concentrated inside a use case.
 All use cases must be created in @src/usecases.
