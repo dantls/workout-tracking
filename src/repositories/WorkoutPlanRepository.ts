@@ -5,6 +5,7 @@ export interface CreateWorkoutPlanData {
   userId: string;
   workoutDays: Array<{
     name: string;
+    coverImageUrl?: string | null;
     weekDay: WeekDay;
     isRestDay: boolean;
     estimatedDurationInSeconds: number;
@@ -28,6 +29,7 @@ export interface WorkoutPlanWithDays {
   workoutDays: Array<{
     id: string;
     name: string;
+    coverImageUrl: string | null;
     weekDay: WeekDay;
     isRestDay: boolean;
     estimatedDurationInSeconds: number;

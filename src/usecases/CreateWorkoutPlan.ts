@@ -6,6 +6,7 @@ interface InputDto {
   name: string;
   workoutDays: Array<{
     name: string;
+    coverImageUrl?: string | null;
     weekDay: WeekDay;
     isRestDay: boolean;
     estimatedDurationInSeconds: number;
@@ -19,10 +20,35 @@ interface InputDto {
   }>;
 }
 
+interface OutputDto {
+  id: string;
+  name: string;
+  isActive: boolean;
+  userId: string;
+  createdAt: Date;
+  updatedAt: Date;
+  workoutDays: Array<{
+    id: string;
+    name: string;
+    coverImageUrl: string | null;
+    weekDay: WeekDay;
+    isRestDay: boolean;
+    estimatedDurationInSeconds: number;
+    exercises: Array<{
+      id: string;
+      order: number;
+      name: string;
+      sets: number;
+      reps: number;
+      restTimeInSeconds: number;
+    }>;
+  }>;
+}
+
 export class CreateWorkoutPlan {
   constructor(private readonly workoutPlanRepository: WorkoutPlanRepository) {}
 
-  async execute(dto: InputDto) {
+  async execute(dto: InputDto): Promise<OutputDto> {
     const existingWorkoutPlan =
       await this.workoutPlanRepository.findActiveByUserId(dto.userId);
 

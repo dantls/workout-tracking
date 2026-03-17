@@ -24,6 +24,7 @@ export const WorkoutPlanSchema = z.object({
         workoutDays: z.array(
           z.object({
             name: z.string().trim().min(1),
+            coverImageUrl: z.string().optional().nullable(),
             weekDay: z.nativeEnum(WeekDay),
             isRestDay: z.boolean().default(false),
             estimatedDurationInSeconds: z.number().min(1),

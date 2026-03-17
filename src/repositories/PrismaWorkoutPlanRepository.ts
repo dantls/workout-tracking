@@ -32,6 +32,7 @@ export class PrismaWorkoutPlanRepository implements WorkoutPlanRepository {
         workoutDays: {
           create: data.workoutDays.map((day) => ({
             name: day.name,
+            coverImageUrl: day.coverImageUrl,
             weekDay: day.weekDay,
             isRestDay: day.isRestDay,
             estimatedDurationInSeconds: day.estimatedDurationInSeconds,

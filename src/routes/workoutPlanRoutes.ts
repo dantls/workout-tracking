@@ -4,7 +4,6 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 
 import { NotFoundError } from "../errors/index.js";
-import { WeekDay } from "../generated/prisma/enums.js";
 import { auth } from "../lib/auth.js";
 import { prisma } from "../lib/db.js";
 import { PrismaWorkoutPlanRepository } from "../repositories/PrismaWorkoutPlanRepository.js";
