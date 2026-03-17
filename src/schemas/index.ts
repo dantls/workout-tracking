@@ -41,7 +41,7 @@ export const HomeResponseSchema = z.object({
       id: z.string(),
       name: z.string(),
       isRest: z.boolean(),
-      weekDay: z.string(),
+      weekDay: z.nativeEnum(WeekDay),
       estimatedDurationInSeconds: z.number(),
       coverImageUrl: z.string().nullable().optional(),
       exercisesCount: z.number(),
