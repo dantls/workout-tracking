@@ -27,6 +27,8 @@ export async function workoutPlanRoutes(app: FastifyInstance) {
     method: "POST",
     url: "/workout-plans",
     schema: {
+      tags: ["Workout Plan"],
+      summary: "Create a workout plan",
       body: WorkoutPlanSchema.omit({ id: true }),
       response: {
         201: WorkoutPlanSchema,

@@ -1,20 +1,25 @@
 Git
-SEMPRE use Conventional Commits para mensagens de commit. Exemplo: feat: add start workout session endpoint, fix: workout plan validation, docs: update architecture rules.
-NUNCA faça commit sem a permissão explícita do usuário. Sempre aguarde o usuário pedir para commitar.
-Fastify: Rotas de API
-SEMPRE siga os princípios do REST para criar rotas. Exemplo: GET /workout-plans, GET /workout-plans/:id/days.
-SEMPRE crie os arquivos das rotas em @src/routes.
-SEMPRE use fastify-type-provider-zod para definir os schemas de request e response de uma rota.
-SEMPRE use Zod v4, NUNCA use o Zod v3.
-SEMPRE crie os schemas das operações de criação e atualização dentro de @src/schemas/index.ts.
-SEMPRE use z.enum(WeekDay) importado de ../generated/prisma/enums.js para tipar campos de dia da semana nos schemas. NUNCA use z.string() para representar WeekDay.
-SEMPRE use o @src/schemas/index.ts para tipar respostas de erro.
-Uma rota NUNCA deve conter regras de negócio, apenas validações de dados (com o Zod) e de autenticação (se necessário).
-Quando uma rota precisar ser protegida (acessível apenas por usuários autenticados), SEMPRE use o auth.api.getSession (@src/lib/auth.ts) para recuperar a sessão do usuário.
-Uma rota deve SEMPRE instanciar e chamar um use case.
-SEMPRE trate os erros lançados pelo use case.
-SEMPRE inclua tags e summary no schema da rota para documentação no Swagger/OpenAPI.
-Exemplo:
+ALWAYS use Conventional Commits for commit messages. Example: feat: add start workout session endpoint, fix: workout plan validation, docs: update architecture rules.
+NEVER commit without explicit permission from the user. Always wait for the user to ask you to commit.
+
+Fastify: API Routes
+ALWAYS follow REST principles when creating routes. Example: GET /workout-plans, GET /workout-plans/:id/days.
+ALWAYS create route files in @src/routes.
+ALWAYS use fastify-type-provider-zod to define request and response schemas for a route.
+ALWAYS use Zod v4, NEVER use Zod v3.
+ALWAYS create schemas for create and update operations inside @src/schemas/index.ts.
+ALWAYS use z.enum(WeekDay) imported from ../generated/prisma/enums.js to type weekday fields in schemas. NEVER use z.string() to represent WeekDay.
+ALWAYS use @src/schemas/index.ts to type error responses.
+A route MUST NEVER contain business logic, only data validation (with Zod) and authentication (if needed).
+When a route needs to be protected (accessible only by authenticated users), ALWAYS use auth.api.getSession (@src/lib/auth.ts) to retrieve the user session.
+A route MUST ALWAYS instantiate and call a use case.
+ALWAYS handle errors thrown by the use case.
+ALWAYS include tags and summary in the route schema for Swagger/OpenAPI documentation.
+Tags must follow the convention below — use exactly these values:
+- Routes related to workout plans → tags: ["Workout Plan"]
+- Routes related to workout sessions → tags: ["Workout Session"]
+- Routes related to workout days → tags: ["Workout Day"]
+Example:
 import { fromNodeHeaders } from "better-auth/node";
 import { FastifyInstance } from "fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
@@ -74,17 +79,18 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     },
   });
 };
+
 Use Cases
-Todas as regras de negócio devem estar concentradas dentro de um use case.
-Todos os use cases devem ser criados em @src/usecases.
-Todos os use cases devem ser classes, com um método execute.
-Todos os use cases devem ser nomeados com verbos.
-Quando um use case receber um parâmetro, ele deve SEMPRE ser um DTO (InputDto), que é uma interface definida no mesmo arquivo.
-O retorno de um use case deve SEMPRE ser tipado com uma interface OutputDto, definida no mesmo arquivo. O use case deve mapear o resultado do banco para o OutputDto, NUNCA retornando o model do Prisma diretamente. Isso garante desacoplamento entre a camada de negócio e o banco de dados.
-Ao precisar interagir com o banco de dados, um use case deve SEMPRE chamar o Prisma diretamente, e não um repository.
-NUNCA lide com erros nos use cases. Quem lida com os erros (com try, catch) é sempre a rota @src/routes.
-Caso um use case lance uma exceção, deve ser SEMPRE lançado um erro customizado. Esses erros ficam em @src/errors/index.ts. Caso um erro necessário não exista, crie-o.
-Exemplo:
+All business logic must be concentrated inside a use case.
+All use cases must be created in @src/usecases.
+All use cases must be classes with an execute method.
+All use cases must be named with verbs.
+When a use case receives a parameter, it MUST ALWAYS be a DTO (InputDto), which is an interface defined in the same file.
+The return of a use case MUST ALWAYS be typed with an OutputDto interface, defined in the same file. The use case must map the database result to the OutputDto, NEVER returning the Prisma model directly. This ensures decoupling between the business layer and the database.
+When needing to interact with the database, a use case MUST ALWAYS call Prisma directly, not a repository.
+NEVER handle errors inside use cases. Error handling (with try/catch) is always done in the route @src/routes.
+When a use case throws an exception, it MUST ALWAYS throw a custom error. These errors live in @src/errors/index.ts. If a needed error does not exist, create it.
+Example:
 import { NotFoundError } from "../errors/index.js";
 import { WeekDay } from "../generated/prisma/enums.js";
 import { prisma } from "../lib/db.js";
@@ -133,7 +139,7 @@ export class CreateWorkoutPlan {
         isActive: true,
       },
     });
-    // Transaction - Atomicidade
+    // Transaction - Atomicity
     return prisma.$transaction(async (tx) => {
       if (existingWorkoutPlan) {
         await tx.workoutPlan.update({
