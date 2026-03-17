@@ -1,4 +1,5 @@
 import z from "zod";
+
 import { WeekDay } from "../generated/prisma/enums.js";
 
 export const ErrorSchema = z.object({
@@ -16,6 +17,10 @@ export const ValidationErrorSchema = z.object({
       path: z.array(z.string()),
     }),
   ),
+});
+
+export const StartWorkoutSessionResponseSchema = z.object({
+  userWorkoutSessionId: z.uuid(),
 });
 
 export const WorkoutPlanSchema = z.object({

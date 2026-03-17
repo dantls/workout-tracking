@@ -5,16 +5,15 @@ import fastifySwagger from "@fastify/swagger";
 import fastifyApiReference from "@scalar/fastify-api-reference";
 import Fastify from "fastify";
 import {
+  hasZodFastifySchemaValidationErrors,
   jsonSchemaTransform,
   serializerCompiler,
   validatorCompiler,
   ZodTypeProvider,
-  hasZodFastifySchemaValidationErrors,
 } from "fastify-type-provider-zod";
 
 import { authRoutes } from "./routes/authRoutes.js";
 import { workoutPlanRoutes } from "./routes/workoutPlanRoutes.js";
-import { ErrorSchema, ValidationErrorSchema } from "./schemas/index.js";
 
 const app = Fastify({
   logger: true,
