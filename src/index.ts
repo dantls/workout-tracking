@@ -12,6 +12,7 @@ import {
   ZodTypeProvider,
 } from "fastify-type-provider-zod";
 
+import { aiRoutes } from "./routes/ai.js";
 import { authRoutes } from "./routes/authRoutes.js";
 import { homeRoutes } from "./routes/homeRoutes.js";
 import { meRoutes } from "./routes/me.js";
@@ -92,6 +93,7 @@ await app.register(workoutPlanRoutes);
 await app.register(homeRoutes);
 await app.register(statsRoutes, { prefix: "/stats" });
 await app.register(meRoutes);
+await app.register(aiRoutes);
 
 const port = Number(process.env.PORT) || 3000;
 const host = process.env.HOST ?? "0.0.0.0";
