@@ -33,6 +33,15 @@ export const UpdateWorkoutSessionResponseSchema = z.object({
   startedAt: z.iso.datetime(),
 });
 
+export const UserTrainDataSchema = z.object({
+  userId: z.string(),
+  userName: z.string(),
+  weightInGrams: z.number(),
+  heightInCentimeters: z.number(),
+  age: z.number(),
+  bodyFatPercentage: z.number(),
+});
+
 export const StatsResponseSchema = z.object({
   workoutStreak: z.number(),
   consistencyByDay: z.record(
@@ -74,6 +83,34 @@ export const GetWorkoutDayResponseSchema = z.object({
     }),
   ),
 });
+
+export const GetWorkoutPlansResponseSchema = z.array(
+  z.object({
+    id: z.uuid(),
+    name: z.string(),
+    isActive: z.boolean(),
+    workoutDays: z.array(
+      z.object({
+        id: z.uuid(),
+        name: z.string(),
+        weekDay: z.nativeEnum(WeekDay),
+        isRest: z.boolean(),
+        coverImageUrl: z.string().nullable().optional(),
+        estimatedDurationInSeconds: z.number(),
+        exercises: z.array(
+          z.object({
+            id: z.uuid(),
+            name: z.string(),
+            order: z.number(),
+            sets: z.number(),
+            reps: z.number(),
+            restTimeInSeconds: z.number(),
+          }),
+        ),
+      }),
+    ),
+  }),
+);
 
 export const GetWorkoutPlanResponseSchema = z.object({
   id: z.uuid(),
