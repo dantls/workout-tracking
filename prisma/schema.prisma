@@ -30,7 +30,7 @@ model UserTrainData {
   weightInGrams         Int
   heightInCentimeters   Int
   age                   Int
-  bodyFatPercentage     Float
+  bodyFatPercentage     Int
   createdAt             DateTime @default(now()) @db.Timestamptz()
   updatedAt             DateTime @updatedAt @db.Timestamptz()
 }

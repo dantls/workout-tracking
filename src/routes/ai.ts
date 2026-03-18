@@ -27,7 +27,7 @@ Before any interaction, ALWAYS call the "getUserTrainData" tool first.
   - Weight (in kilograms)
   - Height (in centimeters)
   - Age
-  - Body fat percentage (e.g. 20 for 20%)
+  - Body fat percentage as a whole number (e.g. 20 for 20%)
   Keep the questions simple and friendly. After receiving the answers, call "updateUserTrainData". Convert weight from kilograms to grams before saving (multiply by 1000).
 
 - If the user already has training data:
@@ -107,7 +107,7 @@ export async function aiRoutes(app: FastifyInstance) {
               weightInGrams: z.number().describe("User weight in grams"),
               heightInCentimeters: z.number().describe("User height in centimeters"),
               age: z.number().describe("User age in years"),
-              bodyFatPercentage: z.number().describe("Body fat as a decimal where 1 = 100%"),
+              bodyFatPercentage: z.number().int().describe("Body fat percentage as a whole number, e.g. 20 for 20%"),
             }),
             execute: async ({ weightInGrams, heightInCentimeters, age, bodyFatPercentage }) => {
               const upsertUserTrainData = new UpsertUserTrainData();
